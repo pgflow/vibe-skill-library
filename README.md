@@ -34,8 +34,22 @@ Install the skills from vibe-skill-library on this machine.
    the next session. Do not touch any other file in my Vibe home.
 ```
 
-For project-level use instead (one project only), deploy the skill
-directory into that project's `.vibe/skills/`.
+The prompt writes only to a temporary download and your user-level
+skills folder; when Vibe runs outside your home directory, both are
+outside the current folder, and Vibe asks to approve those writes.
+Where outside-folder writes are refused (`outside_workdir = "deny"`,
+or an unattended `vibe -p` run), the install fails: run it in an
+interactive session instead.
+
+For project-level use instead (one project only), copy the skill
+directory directly under that project's `.agents/skills/`, giving
+`<project>/.agents/skills/<skill-name>/SKILL.md` — the Agent Skills
+standard folder, which Vibe reads alongside `.vibe/skills/`. A copy
+of the whole repository does not load, project skills are read from
+the folder Vibe is opened in (a trusted folder), and a skill folder
+symlinked out of the project is skipped. A same-named skill in
+`skill_paths` or at project level takes precedence over the
+user-level copy.
 
 ### Other CLIs (non-Vibe)
 
