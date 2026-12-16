@@ -23,18 +23,18 @@ Install the skills from vibe-skill-library on this machine.
 2. For every top-level directory in the repository that contains a
    SKILL.md, deploy it into my user-level Vibe skills folder
    ($VIBE_HOME/skills if $VIBE_HOME is set, else ~/.vibe/skills;
-   create it if needed). On macOS and Linux, replace the target
-   directory with a symlink to the repository directory; back up any
-   existing real directory first as *.pre-repo.bak. On Windows, copy
-   instead of symlinking (symlinks need privileges), backing up the
-   same way. Deploy user-level, not project-level.
+   create it if needed). Copy the repository directory into the
+   skills folder (copy on every platform; do not symlink). Back up
+   any existing real directory at the target first as *.pre-repo.bak,
+   and replace any existing symlink without a backup. Deploy
+   user-level, not project-level.
 3. Verify: each deployed skill has a SKILL.md whose frontmatter parses
    (a name and a description) and whose name matches its directory
    name.
-4. Report which skills were deployed and the mode used — symlink
-   (git pull in the repository is the deploy) or copy (re-run this
-   prompt after every git pull). The skills become available in the
-   next session. Do not touch any other file in my Vibe home.
+4. Report which skills were deployed. The installed copies do not
+   track the repository: re-run this prompt after every git pull to
+   refresh them. The skills become available in the next session.
+   Do not touch any other file in my Vibe home.
 ```
 
 For project-level use instead (one project only), deploy the skill
@@ -47,9 +47,9 @@ copy a skill directory into your CLI's skills folder.
 
 ### Updating
 
-- macOS / Linux (symlink mode): `git pull` in the repository IS the
-  deployment; new skill versions load from the next session.
-- Windows (copy mode): `git pull`, then paste the install prompt again.
+- All platforms (copy mode): `git pull` in the repository, then paste
+  the install prompt again; new skill versions load from the next
+  session.
 
 ## License
 
