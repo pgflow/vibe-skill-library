@@ -31,7 +31,9 @@ Install the skills from vibe-skill-library on this machine.
    name.
 4. Report which skills were deployed. The copies do not track GitHub:
    re-run this prompt to refresh them. The skills become available in
-   the next session. Do not touch any other file in my Vibe home.
+   the next session, or in the current one with /reload (in Vibe
+   Desktop, a new conversation). Do not touch any other file in my
+   Vibe home.
 ```
 
 The prompt writes only to a temporary download and your user-level
@@ -59,7 +61,8 @@ copy a skill directory into your CLI's skills folder.
 ### Updating
 
 - All platforms (copy mode): re-run the install prompt; new skill
-  versions load from the next session.
+  versions load from the next session, or in the current one with
+  /reload (in Vibe Desktop, a new conversation).
 
 ## License
 
