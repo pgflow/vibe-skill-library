@@ -48,6 +48,26 @@ for skills that perform irreversible or external operations):
 Keep `SKILL.md` under 500 lines; move detail into `references/`.
 Reference files one level deep from `SKILL.md`.
 
+## Naming and distribution policy
+
+- Skills are distributed with bare, descriptive names, matching the Agent
+  Skills convention and reference ecosystems such as anthropics/skills.
+  Attribution comes from the repository, not from skill names. Do not add
+  vendor prefixes (`org-skill-name`); short names keep `/skill-name`
+  invocation usable.
+- Plugin packaging is the supported namespacing mechanism: skills under a
+  plugin are named `<plugin-name>:<skill-name>` at runtime, and a skill can
+  coexist under a bare name and a plugin name simultaneously (verified: a
+  bare `hello-skill` and `my-skills:hello-skill` both load). If packaging
+  this library as a plugin, internal cross-skill references must be
+  rewritten to the prefixed form (see the vs-dotnet-dev install-mode naming
+  table for the pattern). The `vibe` plugin namespace is reserved for
+  built-ins (fatal `plugin.namespace.reserved` diagnostic).
+- Renaming a skill is a breaking change: it must change the directory name,
+  the frontmatter name, the README table, and every cross-skill reference —
+  including vs-dotnet-dev's dependency table. Never rename without
+  checking downstream references first.
+
 ## Verification protocol (run before every commit)
 
 1. **Frontmatter**: parses as YAML with exactly two `---` delimiters,
@@ -65,6 +85,29 @@ Commit messages follow
 [Conventional Commits](https://www.conventionalcommits.org/):
 `<type>(<scope>): <description>` with types `feat`, `fix`, `docs`,
 `style`, `refactor`, `test`, `chore`.
+
+## Verifying skills in an isolated environment
+
+A full test of discovery, precedence, and loading without touching the
+real `~/.vibe`:
+
+1. Create a test home: copy `config.toml`, `auth_mechanism.json`,
+   `oidc_tokens.sealed.json`, and `cache.toml` from `~/.vibe/` into
+   `<testhome>/`, and install the skills under `<testhome>/skills/`.
+   Without the auth files the headless run fails with
+   "Missing MISTRAL_API_KEY".
+2. Run `VIBE_HOME=<testhome> vibe --trust -p "<prompt>"` (headless).
+   `--trust` grants per-run trust for project-level skills and is not
+   persisted. Without trust, project skills (`.vibe/skills/`,
+   `.agents/skills/`) are ignored with a warning.
+3. Behaviors verified this way (re-check after Vibe upgrades): project
+   skills take precedence over same-named user skills; plugin skills
+   coexist with same-named bare skills; `vibe` is rejected as a plugin
+   name.
+4. Headless runs cannot approve tool permissions: read-only checks (skill
+   listing, frontmatter validation) work, but skills that need bash
+   writes or user confirmations should be exercised in an interactive
+   session.
 
 ## External sources to monitor
 
