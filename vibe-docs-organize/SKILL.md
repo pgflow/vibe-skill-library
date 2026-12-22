@@ -2,13 +2,7 @@
 name: vibe-docs-organize
 description: Organize and refactor project Markdown documentation to comply with Vibe official guidelines and best practices. Use when setting up or cleaning up AGENTS.md, ADRs, docs/ structure, and README.md in any project. Performs file moves, creation, edits, and deletions to eliminate duplication and enforce minimal, project-accurate documentation. Does NOT modify skill files under .vibe/skills/ or .agents/skills/.
 user-invocable: true
-allowed-tools:
-  - read_file
-  - grep
-  - bash
-  - edit
-  - write_file
-  - web_fetch
+allowed-tools: read_file grep bash edit write_file web_fetch
 ---
 
 # Vibe Docs Organize
@@ -16,6 +10,27 @@ allowed-tools:
 Organize project Markdown documentation according to Vibe official guidelines and general best practices. Perform actual file moves, creation, edits, and deletions.
 
 For detailed Vibe guideline specifications, validation sources, and templates, see [references/guidelines.md](references/guidelines.md).
+
+## Target Audience
+
+Developers setting up or cleaning up project documentation (README.md,
+AGENTS.md, ADRs, `docs/` structure) in any project.
+
+## Scope and Boundaries
+
+This skill creates, moves, edits, and deletes **project documentation
+files** (README.md, AGENTS.md, and files under `docs/`). It does not
+modify project source code. It never rewrites, moves, or deletes skill
+files under `.vibe/skills/` or `.agents/skills/` — those are verified
+only (see [Skill File Handling](#skill-file-handling)).
+
+## User Confirmation
+
+- No confirmation needed (read-only): surveying files, fetching
+  guideline pages, presenting the analysis.
+- Confirmation required (irreversible): file deletions, moves, and
+  rewrites. Step 3 presents a file mapping table and execution
+  proceeds only after the user approves it.
 
 ## Hard Constraints
 

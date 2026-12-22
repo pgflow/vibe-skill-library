@@ -11,12 +11,7 @@ description: >
   content only — for file placement, ADR routing tables, and docs
   structure, use the vibe-docs-organize skill instead.
 user-invocable: true
-allowed-tools:
-  - read_file
-  - grep
-  - edit
-  - write_file
-  - bash
+allowed-tools: read_file grep edit write_file bash
 ---
 
 # AGENTS.md Authoring
@@ -24,6 +19,34 @@ allowed-tools:
 Methodology for writing AGENTS.md files whose rules actually change
 agent behavior. Distilled from a full design-and-test cycle on a
 user-level AGENTS.md (2026).
+
+## Target Audience
+
+Developers maintaining AGENTS.md files (user-level or project-level) for
+AI coding agents. Assumes familiarity with the target agent's default
+system prompt.
+
+## Scope and Boundaries
+
+This skill edits AGENTS.md files (project root and subdirectory levels)
+only. It does not edit project source code or other documentation
+(README.md, ADRs, docs/) — for file placement, ADR routing tables, and
+docs structure, use the vibe-docs-organize skill instead.
+
+## User Confirmation
+
+- No confirmation needed (read-only, reversible): reading AGENTS.md
+  files, auditing a ruleset, reporting findings.
+- Confirmation required (writes): before rewriting or editing an
+  AGENTS.md file. Present the planned changes first; the editing
+  workflow backs up the target file before writing.
+
+## Prerequisites
+
+- `read_file`, `grep`, `edit`, `write_file`, and `bash` tools available.
+- Access to the active agent's default system prompt behavior for
+  wash-out comparison (the user confirms the defaults or supplies the
+  prompt).
 
 ## Layering decision
 

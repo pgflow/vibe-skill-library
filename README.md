@@ -1,6 +1,6 @@
 # vibe-skill-library
 
-A collection of reusable [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/) skills. Each skill is a self-contained directory following the [Agent Skills](https://agentskills.io/specification) format, ready to drop into your Vibe environment.
+A collection of reusable [Mistral Vibe](https://docs.mistral.ai/vibe/) skills. Each skill is a self-contained directory following the [Agent Skills](https://agentskills.io/specification) format, ready to drop into your Vibe environment.
 
 ## Skills
 

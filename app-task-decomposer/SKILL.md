@@ -7,14 +7,7 @@ description: >
   model is desired. Produces task documents in docs/tasks/ that specify
   exact files, patterns, and acceptance criteria.
 user-invocable: true
-allowed-tools:
-  - read_file
-  - grep
-  - bash
-  - edit
-  - write_file
-  - task
-  - ask_user_question
+allowed-tools: read_file grep bash edit write_file task ask_user_question
 ---
 
 # App Task Decomposer

@@ -3,6 +3,8 @@
 Converted from the official specification.mdx. Web pages are updated over
 time — always fetch the latest content at runtime before validating.
 
+Snapshot verified against the live specification on 2026-12-22.
+
 Source: https://raw.githubusercontent.com/agentskills/agentskills/main/docs/specification.mdx
 
 ## Official Reference URLs
@@ -229,5 +231,3 @@ skills-ref validate ./my-skill
 ```
 
 This checks that your `SKILL.md` frontmatter is valid and follows all naming conventions.
-
-## Vib
