@@ -7,6 +7,10 @@ A collection of reusable [Mistral Vibe](https://docs.mistral.ai/mistral-vibe/) s
 | Skill | Description |
 |---|---|
 | [vibe-docs-organize](vibe-docs-organize/) | Organize and refactor project Markdown documentation to comply with Vibe guidelines (AGENTS.md, ADRs, `docs/` structure, README.md). |
+| [agents-md-authoring](agents-md-authoring/) | Methodology for designing, auditing, and maintaining AGENTS.md files (user-level or project-level) for AI coding agents. |
+| [app-task-decomposer](app-task-decomposer/) | Decompose application development into small, self-contained task documents for execution by small models. |
+| [git-dev-workflow](git-dev-workflow/) | Git and GitHub development workflow: project setup, branching, commits, PRs, and repository management. |
+| [vibe-skill-validator](vibe-skill-validator/) | Create, validate, and quality-check Vibe SKILL.md files. |
 
 ## Installation
 
