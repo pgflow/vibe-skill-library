@@ -56,8 +56,8 @@ CLI authentication, GitHub repository creation, and pull request workflows.
 ## Prerequisites
 
 - Git installed and available on PATH (`git --version`)
-- gh CLI installed (`gh --version`); authenticate with `gh auth login` before
-  using GitHub features
+- gh CLI installed (`gh --version`); authenticate as described in
+  [gh CLI Authentication](#gh-cli-authentication) before using GitHub features
 - GitHub connector (`github_app`) enabled in `.vibe/config.toml` for
   PR/issue operations via MCP tools. If not configured, add:
   `connectors = [{ name = "github_app", disabled = false }]`
@@ -127,17 +127,12 @@ gh repo create <name> --private --source=. --remote=origin --push
 
 ## gh CLI Authentication
 
-gh CLI requires authentication before any GitHub operation. This is an
-interactive process — run it manually in a terminal:
-
-```
-gh auth login
-```
-
-Follow the prompts:
-1. Choose GitHub.com
-2. Choose HTTPS (recommended) or SSH
-3. Authenticate via browser (recommended) or paste a token
+gh CLI requires authentication before any GitHub operation. `gh auth login`
+is interactive (browser authentication) — it cannot be completed by the
+agent; the user must run it in a terminal. Prompt details vary by gh
+version, so follow the official gh documentation rather than the steps
+printed here. This section is the single authoritative description of the
+login procedure in this skill; other sections reference it.
 
 Verify authentication:
 
@@ -356,10 +351,12 @@ after authentication.
 
 ### gh CLI Authentication Failure
 
-If `gh auth status` reports not logged in, run `gh auth login` in a terminal
-(not through Vibe — it requires interactive browser authentication). If the
-browser does not open, copy the one-time code from the terminal and enter it
-at https://github.com/login/device.
+If `gh auth status` reports not logged in, the user must run
+`gh auth login` in a terminal (see
+[gh CLI Authentication](#gh-cli-authentication) — the procedure is
+interactive and cannot be run through Vibe). If the browser does not
+open, copy the one-time code from the terminal and enter it at
+https://github.com/login/device.
 
 ### Merge or Rebase Conflict
 
