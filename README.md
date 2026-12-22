@@ -12,6 +12,10 @@ A collection of reusable [Mistral Vibe](https://docs.mistral.ai/vibe/) skills. E
 | [git-dev-workflow](git-dev-workflow/) | Git and GitHub development workflow: project setup, branching, commits, PRs, and repository management. |
 | [vibe-skill-validator](vibe-skill-validator/) | Create, validate, and quality-check Vibe SKILL.md files. |
 
+See [CONTRIBUTING.md](CONTRIBUTING.md) for the maintenance guide:
+verification protocol, monitored external sources, release and
+cross-repository rules.
+
 ## Installation
 
 ### With Vibe (any platform: macOS, Windows 10/11, Debian)
