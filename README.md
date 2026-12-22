@@ -67,7 +67,3 @@ copy a skill directory into your CLI's skills folder.
 - All platforms (copy mode): re-run the install prompt; new skill
   versions load from the next session, or in the current one with
   /reload (in Vibe Desktop, a new conversation).
-
-## License
-
-[Apache License 2.0](LICENSE)
