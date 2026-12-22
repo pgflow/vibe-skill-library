@@ -308,14 +308,16 @@ status) when it is available.
 
 ### Commit Signatures
 
-Vibe adds a "Co-Authored-By" signature to commits by default
-(`include_commit_signature = true` in config.toml). When committing via the
-`bash` tool, the signature is appended automatically.
+Vibe can add a "Co-Authored-By" signature to commits it creates itself
+(`include_commit_signature = true` in config.toml, the default). Commits made
+through the `bash` tool's `git commit` are plain git commits — the signature
+is NOT appended automatically, so add the trailer yourself when wanted.
 
-### git push Restrictions
+### git push
 
-Vibe restricts `git push` to once per session per branch. Plan pushes
-accordingly — batch commits and push once when ready.
+There is no per-session push limit in current Vibe; `git push` behaves like
+plain git (subject to the remote's branch protection rules). Push whenever
+ready.
 
 ### Worktree Support
 
@@ -325,8 +327,10 @@ Vibe supports git worktrees via `--worktree`:
 vibe --worktree feature/add-todo
 ```
 
-This creates a worktree on branch `vibe/feature/add-todo` under
-`~/.vibe/worktrees/`. Useful for parallel work on multiple features.
+This creates a worktree under `~/.vibe/worktrees/` with a `vibe/`-prefixed
+branch. For exact branch naming and the worktree lifecycle (create, claim,
+remove), load the built-in `vibe:worktree` skill. Useful for parallel work on
+multiple features.
 
 ### Sensitive Files
 

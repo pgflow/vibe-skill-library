@@ -5,7 +5,8 @@ description: >
   documents for execution by small models. USE FOR: planning new features,
   new applications, or major refactors where task delegation to a small
   model is desired. Produces task documents in docs/tasks/ that specify
-  exact files, patterns, and acceptance criteria.
+  exact files, patterns, and acceptance criteria. DO NOT USE FOR:
+  implementing code directly or editing project source files.
 user-invocable: true
 allowed-tools: read_file grep bash edit write_file task ask_user_question
 ---
@@ -27,6 +28,18 @@ the small model reads each document and implements it exactly as specified.
 This skill creates task documents under `docs/tasks/` only. It does not
 modify project source code. Task documents describe what to build — they
 do not contain full code implementations.
+
+## User Confirmation
+
+- No confirmation needed (read-only, reversible): analyzing the request
+  and drafting the task plan.
+- Confirmation required: before writing task documents into `docs/tasks/`,
+  and before delegating execution to a subagent. Present the task plan first.
+
+## Prerequisites
+
+- `task` (subagent delegation) and `ask_user_question` tools available.
+- A project with a `docs/` directory (created if missing) for task documents.
 
 ## Hard Constraints
 

@@ -8,8 +8,9 @@ description: >
   prose into operative rules; growing an AGENTS.md through a
   failure-to-rule loop; deciding whether a rule belongs in AGENTS.md, a
   skill, a subdirectory AGENTS.md, or an ADR. Covers instruction
-  content only — for file placement, ADR routing tables, and docs
-  structure, use the vibe-docs-organize skill instead.
+  content only. DO NOT USE FOR: file placement, ADR routing tables, or
+  docs structure — use the vibe-docs-organize skill instead (install it
+  separately from vibe-skill-library).
 user-invocable: true
 allowed-tools: read_file grep edit write_file bash
 ---
@@ -31,7 +32,7 @@ system prompt.
 This skill edits AGENTS.md files (project root and subdirectory levels)
 only. It does not edit project source code or other documentation
 (README.md, ADRs, docs/) — for file placement, ADR routing tables, and
-docs structure, use the vibe-docs-organize skill instead.
+docs structure, use the vibe-docs-organize skill instead (install it separately from vibe-skill-library).
 
 ## User Confirmation
 
