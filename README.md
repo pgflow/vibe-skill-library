@@ -1,5 +1,7 @@
 # vibe-skill-library
 
+![validate-skills](https://github.com/pgflow/vibe-skill-library/actions/workflows/validate-skills.yml/badge.svg)
+
 A collection of reusable [Mistral Vibe](https://docs.mistral.ai/vibe/) skills. Each skill is a self-contained directory following the [Agent Skills](https://agentskills.io/specification) format, ready to drop into your Vibe environment.
 
 ## Skills
